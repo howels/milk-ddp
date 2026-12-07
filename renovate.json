@@ -6,17 +6,23 @@
     ":dependencyDashboard",
     "schedule:weekly"
   ],
-  "labels": ["dependencies"],
+  "labels": [
+    "dependencies"
+  ],
   "prConcurrentLimit": 4,
   "packageRules": [
     {
       "description": "Group GitHub Actions updates (including Renovate itself)",
-      "matchManagers": ["github-actions"],
+      "matchManagers": [
+        "github-actions"
+      ],
       "groupName": "github-actions"
     },
     {
       "description": "Group container base images",
-      "matchDatasources": ["docker"],
+      "matchDatasources": [
+        "docker"
+      ],
       "groupName": "docker-base-images"
     }
   ],
@@ -24,7 +30,10 @@
     {
       "customType": "regex",
       "description": "libprojectM FetchContent git tag (CMake) and make vendor-projectm branch",
-      "fileMatch": ["(^|/)CMakeLists\\.txt$", "(^|/)Makefile$"],
+      "managerFilePatterns": [
+        "/(^|/)CMakeLists\\.txt$/",
+        "/(^|/)Makefile$/"
+      ],
       "matchStrings": [
         "MILK_DDP_PROJECTM_GIT_TAG\\s+\"(?<currentValue>[^\"]+)\"\\s+CACHE",
         "git clone --branch (?<currentValue>v?[0-9][^\\s]*) --depth 1 --recurse-submodules"
