@@ -1,5 +1,5 @@
 # Smaller musl image. Mesa llvmpipe still provides OpenGL 3.3 without a GPU.
-FROM alpine:3.20 AS build
+FROM alpine:3.25 AS build
 
 RUN apk add --no-cache \
         build-base \
@@ -26,7 +26,7 @@ RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
     && cmake --build build -j"$(nproc)" \
     && cmake --install build
 
-FROM alpine:3.20
+FROM alpine:3.25
 
 # mesa-gl provides libGL.so.1 (pkg-config "gl" link). mesa-egl alone is not enough.
 RUN apk add --no-cache \
